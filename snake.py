@@ -19,7 +19,7 @@ Usage for AI agents
     To use with AI agents, you need to integrate the game with the AI agent. An
     example usage is:
 
-        >>> from snake-on-pygame import Game
+        >>> from snake import Game
         >>> game = Game(player = "ROBOT",
                         board_size = board_size,
                         local_state = local_state,

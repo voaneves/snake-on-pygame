@@ -65,7 +65,7 @@ setup(
     #
     # This field corresponds to the "Home-Page" metadata field:
     # https://packaging.python.org/specifications/core-metadata/#home-page-optional
-    url="https://github.com/neves4/snake-on-pygame/",  # Optional
+    url="https://github.com/voaneves/snake-on-pygame",  # Optional
     # This should be your name or the name of the organization which owns the
     # project.
     author="Victor Otavio Andrade das Neves",  # Optional
@@ -121,5 +121,5 @@ setup(
     # issues, where the source is hosted, where to say thanks to the package
     # maintainers, and where to support the project financially. The key is
     # what's used to render the link text on PyPI.
-    project_urls={"Source": "https://github.com/neves4/snake-on-pygame/"},  # Optional
+    project_urls={"Source": "https://github.com/voaneves/snake-on-pygame"},  # Optional
 )

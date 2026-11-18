@@ -1,211 +1,147 @@
-snake-on-pygame
-=================
+# snake-on-pygame
 
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/Neves4/snake-rl/graphs/commit-activity) [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/) [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://lbesson.mit-license.org/) [![Ask Me Anything !](https://img.shields.io/badge/Ask%20me-anything-1abc9c.svg)](https://GitHub.com/Neves4/ama)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-1f425f.svg)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Successor: snake-arena](https://img.shields.io/badge/RL%20Successor-voaneves%2Fsnake--arena-brightgreen.svg)](https://github.com/voaneves/snake-arena) [![Status: Classic](https://img.shields.io/badge/Status-Classic%20%2F%20Legacy-lightgrey.svg)](https://github.com/voaneves/snake-on-pygame/commits/master)
+
+> **Looking for Reinforcement Learning & AI agents on Snake?**  
+> Check out the modern successor: **[voaneves/snake-arena](https://github.com/voaneves/snake-arena)** — a reproducible **Keras 3 + TensorFlow** benchmark comparing **14 RL algorithms** (DQN, PPO, MuZero, AlphaZero, DreamerV3, Rainbow, A2C, ACER, ACKTR, and more) in a unified environment with 1,383 pytest test cases and 25 Colab/Kaggle notebooks.  
+> Built by **Victor Neves** — [GitHub Profile](https://github.com/voaneves) · [Portfolio (voaneves.com)](https://voaneves.com)
 
 <p align="center">
-    <img src = "resources/images/snake_logo.png"/>
+  <img src="resources/images/snake_logo.png" alt="snake-on-pygame logo" />
 </p>
 
-Snake game that can be controlled by human input and AI agents (DQN). Who's best? :snake: :robot:
+Classic Snake game built with Pygame, playable by humans (with difficulty levels and a 10-game benchmark leaderboard) and controllable by RL agents via a Gym-like Python API.
 
-Table of Contents
-=================
+## Table of Contents
 
-* [1. Getting Started (for human players)](#getting_started-human)
-    * [1.1. Prerequisites](#pre-req-human)
-    * [1.2. Installing](#installing-human)
-    * [1.3. Playing](#playing-human)
-* [2. Getting Started (using AI agents)](#getting_started-ai)
-    * [2.1. Available methods to integrate with any agent](#available-method)
-        * [2.1.1. Methods](#methods)
-        * [2.1.2. Example usage](#example-usage)
-    * [2.2. Using colab-rl](#using-colab-rl)
+* [1. Getting Started (Human Players)](#getting-started-human)
+  * [1.1. Prerequisites](#prerequisites)
+  * [1.2. Installing](#installing)
+  * [1.3. Playing](#playing)
+* [2. Getting Started (AI Agents)](#getting-started-ai)
+  * [2.1. Environment API](#environment-api)
+  * [2.2. Example Usage](#example-usage)
+  * [2.3. Modern RL Successor (`snake-arena`) & Legacy `colab-rl`](#modern-rl-successor)
 * [3. Contributing](#contributing)
 * [4. License](#license)
 * [5. Acknowledgments](#acknowledgments)
 
-## 1. Getting Started (for human players) <a name="getting-started-human"></a>
+## 1. Getting Started (Human Players) <a name="getting-started-human"></a>
 
-Let's get the game up and running on your computer, with the instructions below.
-You can play the game and compare to the repos benchmark, which includes AI and
-humans (you can include yourself by a pull request to the file [scores.json](resources/scores.json)).
+Play the game locally and compare your score against the repository leaderboard in [resources/scores.json](resources/scores.json).
 
-### 1.1. Prerequisites <a name="pre-req-human"></a>
+### 1.1. Prerequisites <a name="prerequisites"></a>
 
-To play the game you need Python 3.4+. If you installed [Anaconda](https://www.anaconda.com/) the only package
-you need to download is pygame. Before installing it, make sure your Anaconda
-installation is up-to-date using the command (conda update conda anaconda)and
-updating all packages (conda update --all). To install pygame, use:
+- **Python 3.8+** (uses f-strings; Python 3.6+ syntax minimum)
+- Dependencies declared in [`setup.py`](setup.py): `pygame`, `numpy`, and `pandas`
 
-```
-$ conda install -c cogsci pygame
+Install dependencies directly with `pip`:
 
-```
-It's highly recommended to use Anaconda to manage your Python packages and environments.
-If you chose not to, make sure you run requirements_human.txt, using:
-
-```
-$ python install setup.py
+```bash
+pip install pygame numpy pandas
 ```
 
-or
+### 1.2. Installing <a name="installing"></a>
 
-```
-$ python3 install setup.py
-```
+Clone the repository:
 
-### 1.2. Installing <a name="installing-human"></a>
-
-You can download download the source code or clone the repository to your computer.
-
-To clone the repository, open bash or command prompt, cd to the chosen directory
-and run the following code:
-
-```
-$ git clone https://github.com/Neves4/SnakeAI.git
+```bash
+git clone https://github.com/voaneves/snake-on-pygame.git
+cd snake-on-pygame
 ```
 
-To download the repo, just follow along the gif (click 'Clone or Download' and
-then 'Download ZIP').
+Or download it as a ZIP directly from GitHub (`Code` → `Download ZIP`).
 
-![Download repo](/resources/gifs/download_repo.gif)
+![Download repo](resources/gifs/download_repo.gif)
 
-### 1.3. Playing <a name="playing-human"></a>
+### 1.3. Playing <a name="playing"></a>
 
-The GUI allows you to choose between single games and the benchmark mode. It's
-also possible to choose between difficulty levels.
+From the repository root, run:
 
-If using the repository files, change directory to the root, then to the game folder
-and use:
-
-```
-$ python snake.py [-h]
+```bash
+python snake.py
 ```
 
-An example gameplay for a single player match is shown below.
+The Pygame GUI lets you choose between **PLAY** (single match), **BENCHMARK** (10 consecutive matches recording mean score and steps), and **LEADERBOARDS**, with three difficulty speeds (`EASY`, `MEDIUM`, `HARD`).
 
 <p align="center">
-    <img src = "/resources/gifs/gameplay.gif"/>
+  <img src="resources/gifs/gameplay.gif" alt="Single-player gameplay example" />
 </p>
 
-In the benchmark mode, you will play through 10 games and your mean score/steps
-are going to be recorded and you can add to the leaderboards. Pull request
-changing the benchmark file ([located in here](resources/scores.json)) or open an issue with your score.
+In **BENCHMARK** mode, your 10-game average score and step count can be saved locally to [resources/scores.json](resources/scores.json). Feel free to open a pull request or issue with your benchmark result.
 
-## 2. Getting Started (using AI agents) <a name="getting-started-ai"></a>
+## 2. Getting Started (AI Agents) <a name="getting-started-ai"></a>
 
-This game uses similar usage structure and methods to [OpenAI's gym](https://github.com/openai/gym) and you
-can easily integrate it with any agent, written in Pytorch, Tensorflow, Theano or Keras.
+`snake.py` exposes a `Game` class with a Gym-inspired `reset()` / `step(action)` / `render()` interface that works with any Python RL framework.
 
-It's recommended that you use [colab-rl](https://github.com/Neves4/colab-rl), a repository that integrates
-state-of-the-art algorithms with games, because it already implements the agents
-and the game, making the process of quick prototyping much easier.
+> For full training pipelines, vectorized/headless benchmarks, and 14 modern Keras 3 algorithms, use **[voaneves/snake-arena](https://github.com/voaneves/snake-arena)**.
 
-### 2.1. Available methods to integrate with any agent <a name="available-methods"></a>
+### 2.1. Environment API <a name="environment-api"></a>
 
-In this section, we're going to show the useful methods and properties and also
-demonstrate how to use in a real case
+Useful attributes on `Game(player="ROBOT", ...)`:
 
-#### 2.1.1. Methods and useful properties <a name="methods"></a>
+- `game.nb_actions` — `5` (absolute actions: left, right, up, down, idle) or `3` when `relative_pos=True` (left, forward, right)
+- `game.action_space` — equals `game.nb_actions`
+- `game.observation_space` — `np.empty(shape=(board_size**2,))`
+- `game.food_pos` — current `[x, y]` food coordinates
+- `game.steps` — steps elapsed in the current episode
+- `game.snake.length` — current snake length (starts at `3`)
 
-Below are listed some useful properties of the game class.
+Core methods:
 
-```
->>> print(game.nb_actions)
-5 # number of actions.
-
->>> print(game.food_pos)
-(6, 5) # current position of food.
-
->>> print(game.steps)
-10 # current number of steps in a given episode.
-
->>> print(game.snake.length)
-4 # current length of the snake in a given episode.
+```python
+state = game.reset()                        # Reset episode and return initial board matrix
+state = game.state()                        # Current (board_size, board_size) numpy array
+state, reward, done, info = game.step(act)  # Advance one step (info is currently None)
+game.render()                               # Optional: render the current state in Pygame
 ```
 
-The methods you could use to integrate with any AI agent are:
+### 2.2. Example Usage <a name="example-usage"></a>
 
-```
->>> state = game.reset()
-  # Reset the game and returns the game state right after resetting.
+Run from the repository root (so `from snake import Game` resolves `snake.py`):
 
->>> state = game.state()
-  # Get the current game state.
+```python
+import random
+from snake import Game
 
->>> game.food_pos = game.generate_food()
-  # Update the food position.
+game = Game(
+    player="ROBOT",
+    board_size=10,
+    local_state=False,
+    relative_pos=False,
+)
 
->>> state, reward, done, info = game.step(numerical_action)
-  # Play a numerical_action, obtaining state, reward, over and info.
-
->>> game.render()
-  # Render the game in a pygame window.
-```
-
-#### 2.1.2. Example usage <a name="example-usage"></a>
-
-To use with AI agents, you need to integrate the game with the AI agent. An
-example usage is:
-
-```
-from snake-on-pygame import Game
-from ai_agent import your_model # import your AI agent of choice
-
-game = Game(player = "ROBOT",
-                board_size = board_size,
-                local_state = local_state,
-                relative_pos = RELATIVE_POS)
-state = game.reset()
-
-model = your_model()
-
-while not game.game_over:  # Main loop, until game_over
-    game.food_pos = game.generate_food()
-
-    model.choose_action(state)   # CHOOSE ACTION BASED ON MODEL/AI AGENT
-    state, reward, done, info = game.step(action)
-
-    mode.train(state, reward, game_over, done)
-    print(info)
-
-model.test()
+for episode in range(5):
+    state = game.reset()
+    while not game.game_over:
+        action = random.randrange(game.nb_actions)  # Replace with your agent's policy
+        next_state, reward, done, info = game.step(action)
+        # agent.train(state, action, reward, next_state, done)
+        state = next_state
 ```
 
-The above code is an example usage for one episode. If you want more episodes,
-wrap the while loop in a loop for nb_epochs (you choose).
+### 2.3. Modern RL Successor (`snake-arena`) & Legacy `colab-rl` <a name="modern-rl-successor"></a>
 
-### 2.2. Using with colab-rl <a name="using-colab-rl"></a>
-
-Using snake-on-pygame with [colab-rl (click here)](https://github.com/Neves4/colab-rl) is very straightforward
-and you can also experiment with hyperparameters on state-of-the-art algorithms.
-
-A detailed usage is described on the repo's main README, but for short, after
-cloning it you can just execute the run_dqn.py script with:
-
-```
-$ python run_dqn.py [-h]
-```
-
-And you can read more about all the possible arguments in the file/repo. An
-trained DQN model, on a 10 x 10 board with no customization is represented on the
-below GIF.
+- **Recommended (Active):** **[voaneves/snake-arena](https://github.com/voaneves/snake-arena)** — Reproducible benchmark of 14 RL algorithms in Keras 3 + TensorFlow with 1,383 automated test cases and 25 Colab/Kaggle notebooks.
+- **Legacy Archive (2020–2023):** **[voaneves/colab-rl](https://github.com/voaneves/colab-rl)** — Older TensorFlow/Keras notebook collection (`run_dqn.py`) originally built around `snake-on-pygame`.
 
 <p align="center">
-    <img src = "/resources/gifs/dqn_gameplay.gif"/>
+  <img src="resources/gifs/dqn_gameplay.gif" alt="Trained DQN agent gameplay on a 10x10 board" />
 </p>
 
 ## 3. Contributing <a name="contributing"></a>
 
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on this repo's code of conduct, and the process for submitting pull requests.
+Contributions, bug fixes, and benchmark score PRs to [resources/scores.json](resources/scores.json) are welcome! Please open an issue or pull request in [`voaneves/snake-on-pygame`](https://github.com/voaneves/snake-on-pygame).
 
 ## 4. License <a name="license"></a>
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ## 5. Acknowledgments <a name="acknowledgments"></a>
 
-* @farizrahman4u - For his [qlearning4k](https://github.com/farizrahman4u/qlearning4k) snake code, I used it as the base of this repo's code.
+* [@farizrahman4u](https://github.com/farizrahman4u) — For his [qlearning4k](https://github.com/farizrahman4u/qlearning4k) snake code, used as the initial base of this repository.
+* [@chuyangliu](https://github.com/chuyangliu) — For his snake implementation that inspired the relative action mode.
 
-* @chuyangliu - Also for his snake code, which implemented the relative actions.
+---
+
+More projects by **Victor Neves**: [github.com/voaneves](https://github.com/voaneves) · [voaneves.com](https://voaneves.com) · [LinkedIn](https://www.linkedin.com/in/voaneves/)
